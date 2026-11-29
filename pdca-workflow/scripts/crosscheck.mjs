@@ -24,6 +24,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, delimiter } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // ADR 0093 (anti-priming amendment): every run persists claim + raw response + resolved model,
 // OUTSIDE the repo tree, so a primed prompt can be audited after the fact. Persistence failure
@@ -250,4 +251,4 @@ function main(argv) {
   process.exit(3);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main(process.argv.slice(2));
+if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

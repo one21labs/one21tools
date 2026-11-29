@@ -31,6 +31,7 @@
  * Exit 0 CLEAN | 1 EXHAUSTED | 2 RUNNING (another round is owed) | 3 malformed input.
  */
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 export const EXIT = { CLEAN: 0, EXHAUSTED: 1, RUNNING: 2, MALFORMED: 3 };
 
@@ -115,4 +116,4 @@ function main(argv) {
   return EXIT[v.state];
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));

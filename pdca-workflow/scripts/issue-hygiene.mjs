@@ -34,6 +34,7 @@
  * advisory script that can fail a build teaches people to stop running it.
  */
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 export const DEFAULTS = { dormantDays: 21, trackingMin: 5 };
 
@@ -107,4 +108,4 @@ function main(argv) {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
