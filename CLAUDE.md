@@ -50,6 +50,3 @@ what was tested and what was not. Text written by Claude in a pull request or is
 
 Do not file or edit issues, pull requests or comments in a repository outside `one21labs`
 without the owner approving the exact text first.
-
-In a long session, at 90% of the 5-hour usage window, schedule a resume for after the reset and
-stop.
